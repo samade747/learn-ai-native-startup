@@ -1,0 +1,75 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CiH1ddADnKBw8XPLKCZka",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_019m2Fguc9ruQDCE6T16e8qb",
+        "name": "lookupCategories",
+        "input": {
+          "businessType": "bakery"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 573,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CiH1dgTewRCoBV4DUDEFW",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "**Suggested category: 5000, Cost of goods: flour, sugar and ingredients.**\n\n\"METRO FLOUR SUPPLY\" with a debit of 4,250.00 looks like a payment to a flour supplier for baking ingredients, which is a direct cost of the bread and cakes you sell. Account 5000 is the closest match in your chart.\n\nThis is a suggestion based on the description alone. If the payment covers something other than ingredients, or it is a deposit or prepayment, an accountant should review it before it is posted."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 878,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 173,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+]

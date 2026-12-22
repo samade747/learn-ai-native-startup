@@ -1,0 +1,27 @@
+{
+  "_note": "Hand-made model answers in the API's shape, for tests only. All data is made up. The answers from your real run are saved to recorded-run.json by `npm start`.",
+  "asksForTool": {
+    "id": "msg_madeup_1", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
+    "content": [
+      { "type": "tool_use", "id": "toolu_madeup_1", "name": "lookupCategories", "input": { "businessType": "bakery" } }
+    ],
+    "stop_reason": "tool_use", "stop_sequence": null,
+    "usage": { "input_tokens": 650, "output_tokens": 60 }
+  },
+  "answers": {
+    "id": "msg_madeup_2", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
+    "content": [
+      { "type": "text", "text": "Category 5000, Cost of goods: flour, sugar and ingredients. METRO FLOUR SUPPLY sounds like a flour supplier, and flour is a bakery ingredient." }
+    ],
+    "stop_reason": "end_turn", "stop_sequence": null,
+    "usage": { "input_tokens": 900, "output_tokens": 80 }
+  },
+  "expensiveToolAsk": {
+    "id": "msg_madeup_3", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
+    "content": [
+      { "type": "tool_use", "id": "toolu_madeup_3", "name": "lookupCategories", "input": { "businessType": "bakery" } }
+    ],
+    "stop_reason": "tool_use", "stop_sequence": null,
+    "usage": { "input_tokens": 10000, "output_tokens": 1000 }
+  }
+}
