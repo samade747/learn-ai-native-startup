@@ -76,4 +76,26 @@ describe("matchBankLine (SPEC.md cases)", () => {
     expect(() => matchBankLine(line({ amount: 12.5 }), [entry("E1")], PKR)).toThrow();
     expect(() => matchBankLine(line({ date: "2026-13-40" }), [entry("E1")], PKR)).toThrow();
   });
+
+  // Added after my review (REVIEW.md, findings 1 to 3). The 12 tests above are unchanged.
+  it("13. a recorded entry with a bad date is refused, not silently skipped", () => {
+    const entries = [entry("E1", { date: "2026-02-31", reference: "INV-77" })];
+    expect(() => matchBankLine(line({ reference: "INV-77" }), entries, PKR)).toThrow();
+  });
+
+  it("14. an entry in another currency is never a candidate", () => {
+    expect(matchBankLine(line(), [entry("E1", { currency: "USD" })], PKR)).toEqual({ status: "no_match" });
+  });
+
+  it("15. a matching reference with a different amount does not match by reference", () => {
+    const entries = [entry("E3", { date: "2026-12-03", amount: 999900, reference: "INV-77" }), entry("E10")];
+    expect(matchBankLine(line({ reference: "INV-77" }), entries, PKR))
+      .toEqual({ status: "matched", entryIds: ["E10"], rule: "amount_and_date" });
+  });
+
+  it("16. a very long list does not crash", () => {
+    const entries = Array.from({ length: 200_000 }, (_, i) => entry(`E${i}`, { date: "2026-12-01" }));
+    const result = matchBankLine(line({ direction: "credit", date: "2026-12-15" }), entries, PKR);
+    expect(result).toMatchObject({ status: "needs_review", reason: "ambiguous" });
+  });
 });

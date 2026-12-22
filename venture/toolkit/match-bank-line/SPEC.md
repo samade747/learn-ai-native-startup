@@ -18,7 +18,7 @@
 
 ## Rules, in this order
 
-1. **Bad input is refused.** A bank line with an amount that is not a positive whole number, or a date that is not a real `YYYY-MM-DD` date, throws an error. Nothing is guessed.
+1. **Bad input is refused.** A bank line with an amount that is not a positive whole number, or a date that is not a real `YYYY-MM-DD` date, throws an error. A recorded entry whose date is not a real date also throws an error: it is never silently skipped. *(Added after my review, 22 December 2026.)* Nothing is guessed.
 2. **Other currency goes to a person.** If the bank line's currency is not the business's currency: `needs_review`, `other_currency`, with no candidates. *(My answer 6A.)*
 3. **Kind follows direction.** A debit can only match an `expense`; a credit can only match an `income`, except under rule 7. Entries in another currency are never candidates.
 4. **Reference wins.** If the bank line has a reference, and exactly one entry of the right kind has the same reference (ignoring case and spaces at the ends) and the same amount, it matches with rule `reference`, however far apart the dates are. *(My answer 3A.)*
@@ -44,3 +44,7 @@
 | 10 | Wrong direction | credit 425000, 10 Dec | expense 425000, 11 Dec (after the bank line, so not a refund) | no_match |
 | 11 | Nothing recorded | debit 425000, 10 Dec | none | no_match |
 | 12 | Bad amount | debit -100 | any | throws |
+| 13 | Recorded entry with a bad date (added after review) | debit 425000, 10 Dec, ref INV-77 | expense dated 31 Feb, ref INV-77 | throws |
+| 14 | Entry in another currency (added after review) | debit 425000 PKR, 10 Dec | expense 425000 USD, 10 Dec | no_match |
+| 15 | Reference matches, amount differs (added after review) | debit 425000, 10 Dec, ref INV-77 | expense 999900, 3 Dec, ref INV-77; expense 425000, 10 Dec | matched to 10 Dec, amount_and_date |
+| 16 | A very long list (added after review) | credit 425000, 15 Dec | 200,000 equal expenses on 1 Dec | needs_review, ambiguous (no crash) |
