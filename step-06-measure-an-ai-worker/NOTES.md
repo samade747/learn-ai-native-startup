@@ -27,7 +27,17 @@ My co-founder gave me three real options (100% or nothing; a high bar with the o
 - Run the same eval on a cheaper model, compare quality and cost, and decide which I'd choose.
 - Record Defence 1 (up to 5 minutes).
 
-## Dr. Gilsdorf rounds
+## Dr. Gilsdorf grades
+
+_Added as a follow-up, after step 7 showed these should be literal 0-10 grades per area, not only narrative notes. Distinct from the narrative round below, which was already written at the time._
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Golden-set integrity (answers set by the founder, not the AI) | 10/10 | `test/eval.test.ts`: "never passes the AI's draft suggestion on" — `draft_suggestion` never reaches the eval; every `expected` value was set by me, with one of my own corrections to Claude's draft (c20, CR to DR). |
+| Code-check-first design (category exact in code; judge only for what code can't check, and only on a right answer) | 10/10 | `assertions/category.ts` is a plain string match, no model involved; `assertions/judge.ts` returns `"not judged"` immediately when the category is already wrong, so the judge is never paid to grade a failure. |
+| Measurement completeness (both models, dev and held-out scored separately, cost broken out from judge cost) | 10/10 | `eval-report.md`: two full sections (15 dev cases, 5 held-out), both models, with worker cost and judge cost reported as separate columns. |
+| Model-choice reasoning | 9/10 | Gap, named in "What I would do differently" below: the golden set's awkward/REVIEW cases were fairly clean, so a 20/20 tie on both models is weaker evidence than it looks — a harder set might have shown a real gap. The choice itself (cost-driven, with a stated condition for reversing it) is sound; the evidence behind it is thinner than the clean score suggests. |
+| Tests and typecheck | 10/10 | `npm run typecheck` clean; `npm test` 11/11 passing (step 2's loop tests plus step 6's eval code checks). |
 
 **Round 1 — a mistake in Claude's draft, caught before it became an answer.** Claude's first draft of case c20 (the customer-refund line) wrote the amount as a credit (CR), which would mean money coming into the account. A refund paid to a customer is actually money leaving the account, so it must be a debit (DR). This was caught and fixed before the `expected` answer was set, which is exactly why the step's rail exists: if the same AI had drafted both the case and its own answer unchecked, this mistake would have gone unnoticed and the eval would have quietly measured the wrong thing.
 

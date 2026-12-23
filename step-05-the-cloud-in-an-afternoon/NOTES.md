@@ -44,6 +44,18 @@ Hours: in class 0 · at home 0.5 · with real people 0 · total 0.5
 
 Every resource is in `venture/toolkit/cloud-afternoon/CLEANUP.md`, with the date I deleted it. All deleted on 2026-12-23: the Worker `ledger-desk-toolkit` (confirmed gone — its URL now 404s), the Neon project `ledger-desk-toolkit`, and the local `.dev.vars`. The billing notification stays on.
 
+## Dr. Gilsdorf grades
+
+_Added as a follow-up, after step 7 showed these should be literal 0-10 grades per area, not only narrative notes. Distinct from the narrative round below, which was already written at the time._
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Tests (local) | 10/10 | `test:rls` 8/8 passing with FORCE on; the same 4 owner-role tests fail when FORCE is removed, proving the check is real, not a tautology; `test` (Workers runtime) 3/3 passing. |
+| Tenant isolation | 10/10 | `evidence/neon-check.md` and the live `/rows` calls: shop-a sees only its own 2 rows, 0 when it asks for shop-b, 0 with no company header, on the real Neon database, not just PGlite. |
+| Live deploy verification | 8.5/10 | Gap: I treated the step as done once local tests passed, without hitting the live `/rows` route first — it was actually broken (Cloudflare error 1101) until caught in this follow-up conversation. Fixed and re-verified live afterward (see Round 1 below), but the process gap is real and worth grading down, not just narrating. |
+| Secrets hygiene | 10/10 | `.dev.vars` git-ignored (`git check-ignore -v` confirms); only `.dev.vars.example` committed; deployed secret set via `cf workers secrets update`, never in a file. |
+| Cleanup completeness | 10/10 | `CLEANUP.md`: Worker confirmed deleted (`/hello` now 404s, not in `cf workers scripts search`), Neon project deleted, `.dev.vars` removed, billing notification deliberately kept. |
+
 ## Dr. Gilsdorf rounds
 
 **Round 1 — when Claude Code got it wrong.** All local tests passed (8/8 RLS, 3/3 worker tests), and I deployed believing the step was done. Calling the live `/rows` route then returned Cloudflare error 1101. The local PGlite tests never touch the real Neon database or its roles, so they couldn't catch that `toolkit_worker` had never actually been given `LOGIN` and a password on the real database — only the deployed check caught it. Fixed by setting `LOGIN` and a password on the role in Neon directly, then updating the `DATABASE_URL` Worker secret to match (recorded in the decision log). Re-ran the three live routes afterward; all three now behave as the "Done when" sentence requires.
