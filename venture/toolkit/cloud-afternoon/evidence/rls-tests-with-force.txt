@@ -1,0 +1,9 @@
+ ✓ test/rls.test.ts > as the toolkit_worker role > a query as company A returns only A's rows 5ms
+ ✓ test/rls.test.ts > as the toolkit_worker role > a query as A that filters for company B returns nothing 2ms
+ ✓ test/rls.test.ts > as the toolkit_worker role > a query with no company set returns nothing, not everything 1ms
+ ✓ test/rls.test.ts > as the toolkit_worker role > A cannot write a row for company B 3ms
+ ✓ test/rls.test.ts > as the table_owner role > a query as company A returns only A's rows 1ms
+ ✓ test/rls.test.ts > as the table_owner role > a query as A that filters for company B returns nothing 1ms
+ ✓ test/rls.test.ts > as the table_owner role > a query with no company set returns nothing, not everything 1ms
+ ✓ test/rls.test.ts > as the table_owner role > A cannot write a row for company B 1ms
+      Tests  8 passed (8)

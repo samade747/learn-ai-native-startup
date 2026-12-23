@@ -1,0 +1,1 @@
+DATABASE_URL="postgresql://toolkit_worker:YOUR-PASSWORD@YOUR-HOST/neondb?sslmode=require"
