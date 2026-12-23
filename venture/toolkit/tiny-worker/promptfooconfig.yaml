@@ -1,0 +1,16 @@
+# Step 6: measure the tiny worker. Run with: npm run eval   (held-out cases: npm run eval:held-out)
+description: Ledger Desk tiny worker, bank-line categories
+prompts:
+  - "{{input}}"
+providers:
+  - id: file://provider.ts
+    label: sonnet-5-6
+    config:
+      model: claude-sonnet-5-6
+  - id: file://provider.ts
+    label: haiku-5-5
+    config:
+      model: claude-haiku-5-5
+tests: file://golden/tests.ts
+evaluateOptions:
+  maxConcurrency: 2

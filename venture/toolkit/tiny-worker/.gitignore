@@ -1,3 +1,5 @@
 # The key lives here and never leaves my machine
 .env
 node_modules/
+results.json
+results-held-out.json

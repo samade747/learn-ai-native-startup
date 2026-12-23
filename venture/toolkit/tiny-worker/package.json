@@ -8,13 +8,18 @@
   "scripts": {
     "start": "tsx --env-file=.env src/run.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval": "promptfoo eval --env-file .env --no-cache --filter-metadata held_out=false -o results.json",
+    "eval:held-out": "promptfoo eval --env-file .env --no-cache --filter-metadata held_out=true -o results-held-out.json",
+    "report": "tsx scripts/report.ts",
+    "view": "promptfoo view"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.24.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "promptfoo": "^0.128.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
