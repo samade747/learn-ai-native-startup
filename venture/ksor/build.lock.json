@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "build_id": "sha256:f8675e0a84f65f98a164fbc74cc0d54f79e900923dc6795052d31507cf7a97a0",
+  "ksor_version": "0.0.78",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-24T03:57:50.790Z",
+  "drafts": "hidden",
+  "instance_sha256": "6e4e3c6bd322f8965946eccd150286f2c6ccf5bd62022e4dc840a55e2d7f6fd8",
+  "policy_sha256": "b3a3a535a11a794edcc1d7747d8cc271c24aa2d835fa7fd304c669ab56b482fe",
+  "people_sha256": "3bb431e241599c2446f47f30bb6d4111ac7b783ea0ea32cbca398a95f571e5eb",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/ambiguous-vendor-name-handling.md",
+      "sha256": "2ab967e026057323cc6718e24e30b55131702a0b8b1f8430f5ff738f660983c7",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/audit-trail-requirement.md",
+      "sha256": "4d823347c0a9c25e6bbdb47fb10b43d1b7fe4f1693f371e72bfbdbeeed129012",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/business-vs-personal-expense.md",
+      "sha256": "b4ce30ba382448822d3aeec13962f3eff48bf7e61689d7f76d99706496490ccf",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/category-selection-from-chart-of-accounts.md",
+      "sha256": "7c040d7143bf478c91a41f5547ebfc97617e1b0f30ecf47cd9f9a470303526ef",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/confidence-threshold-for-automatic-categorization.md",
+      "sha256": "8e8e5134473150a074c7d1fca6f7264aa9ed88e901e00c5ce23c7d666ac00bb3",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/correction-history-requirement.md",
+      "sha256": "bdc881cb6188c4b745876e055170b70be82e9ff5860d12231a4bdd9fd97d7e45",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/duplicate-transaction-detection.md",
+      "sha256": "df88e7a20ab07e7f87a344c93af939c3970284890bf1d8ade29a267bdf0b96dc",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/inter-account-transfers-not-expenses.md",
+      "sha256": "aee75adb285ee4373eee2af53cab243ee9d00b93b0733fb6c07382f29a8c1976",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/inventory-valuation-method.md",
+      "sha256": "02cc73904c9895d17dde5e9ae08744075e6bd8fa6dfc79d90d5f973987a9456d",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/large-or-unusual-transaction-review.md",
+      "sha256": "95ecce3a74987f0bcd6673ecfd7d8d23292f979f40e0976e81427179a75d3499",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/missing-documentation-flagging.md",
+      "sha256": "342c876010fd1eb147f92e4429c6a83e4147fa9615bfcc3f0c4d8646a44e0661",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/month-end-closing-criteria.md",
+      "sha256": "e879effd3064e61834a9c6c6824fd3053c463e95e3f2749666a08bf6458aadf2",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/no-category-fits-say-so.md",
+      "sha256": "a823a5f40bc965c4f72c6e79185a49f5c0be76762372c21e5b332c3c04d2f609",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/owner-drawings-flagging.md",
+      "sha256": "a3c70a2336fb97a70913275297d3e7884a10eb5613fb6292c6f1946301f16ed4",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/purchase-recording.md",
+      "sha256": "356b81c8d823085513f6ae49d32ba157dacfafa483025159401b0a2b5a04116e",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/reconciliation-against-bank-statement.md",
+      "sha256": "66eff615412002e3b1ef6c8e7c01461e3d111335e4aff452f389e7109b72f15f",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/record-retention-period.md",
+      "sha256": "3c8dd33fb993ca72002bb946f2980b845d935198e167fb5e50d5596724c11766",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/returns-and-refunds.md",
+      "sha256": "02b66e7c25340c7d123a019477cf24e7d9f2abc77f66070c320aa1dc5e3a2c26",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/sales-recording.md",
+      "sha256": "f0dde6988365d6df9ca1e5e0731c2c0e75080a2f131d4e77dbc97cda59608272",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/sales-tax-invoicing-applicability.md",
+      "sha256": "6e7fd7bb5c8105159dfb26adf4f4153f3ae6fa494c4d2d392aefb9b5926f9822",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "7ab70320c4ffbb67da47a9f49aa5b51736a007a65b51a14d9246b8150b1a5519"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "d71bcba4a32cce002bddaf5c12db43b875310d52ec7bb53ebe76c3e381b01f2d"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "ae9c4cb0dd8be4ff7c72aa1bb7e57d67f00c6c0f59a291222dcdc4d3bfef04f9",
+      "files": 22
+    }
+  ]
+}
