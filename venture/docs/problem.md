@@ -28,11 +28,13 @@ Independent clothing shops in Karachi operating 1-3 outlets struggle to maintain
 
 ## Version 3
 
-Independent clothing shop owners in Karachi operating 1-3 outlets don't know their current profit, expenses or outstanding supplier payments on any given day — only the munshi, after manual reconciliation, can say. Sales, purchases, expenses and supplier transactions accumulate daily, and the owner has no up-to-date picture until the munshi catches up, which creates daily uncertainty, not only a month-end crunch. Owners and their munshis spend an estimated 20 hours a month manually collecting receipts, recording transactions, correcting entries, reconciling accounts and preparing reports. Most rely on paper registers, WhatsApp messages and manual munshi bookkeeping rather than a consistently maintained digital system.
+Independent clothing shop owners in Karachi operating 1-3 outlets don't know their current profit, expenses or outstanding supplier payments on any given day — only the munshi, after manual reconciliation, can say. Bookkeeping friction is intermittent rather than necessarily daily: it becomes noticeable when records are incomplete, fragmented across channels (register, WhatsApp, physical receipts), or require manual reconciliation. The time burden varies by business and incident; interviews identified additional checking and reconciliation work, but the current evidence does not establish a reliable monthly average. Most rely on paper registers, WhatsApp messages and manual munshi bookkeeping rather than a consistently maintained digital system.
 
 **What changed:** "How often" now names the actual pain (daily uncertainty about where things stand, not just a transaction count), and ties it directly to the stated cause (waiting on manual reconciliation).
 
 **Grade: 9/10.** Every part now names something a specific owner could confirm or deny about their own recent experience: do they know today's profit without asking the munshi; did they spend around 20 hours last month on this; do they use paper/WhatsApp/a munshi rather than software. The remaining softness is "an estimated 20 hours" — it's a real number now, but it's still my guess, not evidence; that's exactly what step 12's interviews exist to check.
+
+**Updated after step 12's first 10 interviews (2026-12-29):** the "daily uncertainty" framing and the "20 hours a month" figure in the paragraph above were both revised. Owner interviews (`INT-01`, `INT-03`, `INT-04`) described checking weekly or at month-end, not daily frustration, and reported far less time than 20 hours/month. Neither claim held up, so the paragraph now says "intermittent" friction and states plainly that a reliable monthly average isn't established yet, rather than replacing one unverified number with another. See `venture/docs/decision-log.md`, 2026-12-29, and `venture/evidence/interviews/synthesis-1.md` / `synthesis-2.md`.
 
 ## The three riskiest assumptions
 
@@ -74,3 +76,19 @@ Chosen from every assumption in this statement, `venture/docs/vertical-decision.
 **What I changed because of it:** Nothing in the written statement changes — every part of it is still the same testable claim I will bring to real owners in step 12. What changes is what I will listen for: I will treat "I don't think about it daily, only at month-end" as a disproof of the "daily uncertainty" framing, not something to explain away, and I will ask every owner interview whether their munshi relationship already feels reliable enough that they see no reason to change it. I'm adding a parallel munshi-side interview question (above, assumption #2) specifically because the statement said nothing about what the munshi experiences — that's the gap I'm not willing to leave unaddressed going into step 12.
 
 **What I chose not to change, and why:** I'm keeping the 20-hours figure as written, labeled clearly as my guess rather than evidence (as version 3 already says) — rounding it down to something vaguer wouldn't make it more honest, it would just make it less testable. The interviews exist precisely to replace this guess with a real number.
+
+## Emerging hypothesis from step 12's first 10 interviews (not a confirmed problem)
+
+**The owner as an uncoordinated second bookkeeper:** in two unrelated businesses (`INT-08`, a grocery/general-store munshi, and `INT-10`, a boutique/custom-stitching munshi), the owner personally received a customer payment and didn't reliably pass that information to the munshi, creating a stale "pending" record and a real risk of asking the customer to pay twice. Neither interview was asked about this directly — it came up unprompted in both.
+
+**Why this stays a hypothesis, not a confirmed problem:** only 2 of 10 interviews surfaced it, and neither tested it as a repeating pattern (how often it happens, how much time it costs, whether it causes an actual financial mistake versus just an awkward moment). Two independent, unprompted mentions is a real signal worth tracking, not proof it's common or costly enough to design around yet.
+
+**What would confirm it:** more interviews, especially clothing-beachhead ones, describing the same owner-bypasses-munshi pattern, with a concrete frequency and a real financial consequence (not just an awkward moment).
+
+**What would drop it:** if it turns out to be rare, or specific to businesses where the owner handles sales personally (unlike the stated beachhead, where a munshi visits daily specifically to centralize this).
+
+See `venture/docs/decision-log.md`, 2026-12-29, for the decision to investigate this in the next discovery round before treating it as a confirmed problem.
+
+## Provisional adjustment to assumption #2 (munshi adoption), from the same 10 interviews
+
+Of 4 munshis interviewed (`INT-02`, `INT-07`, `INT-08`, `INT-10`), only 1 (`INT-02`) showed any fear of being replaced, and even then it didn't become resistance. 3 of 4 pointed instead to simplicity of learning and avoiding duplicate work as what would make or break adoption. This is a meaningful signal against `vertical-decision.md` §5's framing of replacement-fear as the top munshi-side objection, but 4 munshis is still thin evidence. Until more munshis are interviewed (prioritizing the clothing beachhead), treat replacement-fear as a secondary concern and learning-difficulty/duplicate-work as the primary one to design around — provisionally, not as a rewrite of assumption #2 itself.
