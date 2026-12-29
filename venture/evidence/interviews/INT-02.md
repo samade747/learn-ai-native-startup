@@ -7,6 +7,7 @@
 - A real missing-information incident occurred (a lost purchase receipt), requiring the munshi to check the register, ask the owner, and phone the supplier to confirm — costing about half an hour of extra work. Quote: "takreeban aadha ghanta extra lag gaya tha." Drawn from: last time information was missing. Strength: **did**.
 - This kind of problem recurs, especially during rush periods when owners forget to hand over receipts, piling work up at month-end. Quote: "Mostly rush ke dino mein." Drawn from: whether this happens regularly. Strength: **said**.
 - The munshi has direct, lived experience of a new tool being introduced and abandoned, which is exactly riskiest assumption #2's test. He didn't resist outright, but the attempt failed for practical reasons (double entry, hard to learn) rather than active sabotage. Quote: "Do jagah same kaam ho raha tha." Drawn from: what happened when an owner introduced an accounting app. Strength: **did**.
+- The munshi is paid PKR 30,000 a month for part-time work, about 2 hours a day. Quote: "munshi ko 30 hazar part time milte hain 2 hours k." Drawn from: what he is currently paid for this part-time bookkeeping work. Strength: **did**.
 
 ## Challenged
 

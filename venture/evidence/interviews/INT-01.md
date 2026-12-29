@@ -7,6 +7,7 @@
 - The owner doesn't maintain daily books himself and relies on someone else (an accountant) to keep the register, matching the beachhead's assumption that owners delegate daily bookkeeping. Quote: "accountant shaam ko register update karta hai." Drawn from: how daily records are maintained. Strength: **did**.
 - A real reconciliation problem occurred and cost real time: a payment made but not entered, found during a stock-purchase reconciliation, took most of a day to resolve. Quote: "ek payment ki entry missing thi." Drawn from: last time there was a problem. Strength: **did**.
 - The owner is the budget holder for any new tool — decides based on ease of use, then cost vs. benefit. Quote: "sab se pehle dekhunga ke use karna kitna easy hai." Drawn from: how a new system decision would be made. Strength: **said**.
+- The owner pays his accountant a fixed PKR 90,000 a month for the current bookkeeping work. Quote: "accountant ko mahina 90 hazar dete hain." Drawn from: what he currently pays for bookkeeping help. Strength: **did**.
 
 ## Challenged
 
