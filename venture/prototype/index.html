@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ledger Desk — Exception Resolution (prototype)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fafafa; }
+  h1 { font-size: 1.3rem; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .label { font-weight: 600; color: #555; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .value { margin: 0.1rem 0 0.8rem 0; }
+  .suggestion { background: #eef6ff; border-left: 4px solid #3a7bd5; padding: 0.8rem 1rem; border-radius: 4px; }
+  .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { padding: 0.6rem 1.1rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-size: 0.95rem; }
+  button.primary { background: #2f8f4e; color: #fff; border-color: #2f8f4e; }
+  button.danger { background: #c0392b; color: #fff; border-color: #c0392b; }
+  button.secondary { background: #3a7bd5; color: #fff; border-color: #3a7bd5; }
+  .panel { display: none; margin-top: 1rem; padding: 1rem; border: 1px dashed #bbb; border-radius: 6px; background: #fffdf5; }
+  .panel.open { display: block; }
+  textarea, input[type=text] { width: 100%; box-sizing: border-box; padding: 0.5rem; margin-top: 0.4rem; border-radius: 4px; border: 1px solid #ccc; }
+  .verify-options label { display: block; margin: 0.3rem 0; }
+  #result { display: none; margin-top: 1.5rem; }
+  #result.open { display: block; }
+  pre { background: #f0f0f0; padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; }
+  .hint { color: #777; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<h1>Ledger Desk — Exception Resolution</h1>
+<p class="hint">Synthetic data only. This is a prototype for a customer-discovery session, not a working product.</p>
+
+<div class="card">
+  <div class="label">Shop</div>
+  <div class="value">Synthetic Clothing Shop — 1 outlet</div>
+
+  <div class="label">Transaction</div>
+  <div class="value">PKR 14,500 — supplier payment, recorded in the register on 12th, bank transfer shows on 13th. No receipt attached.</div>
+
+  <div class="label">Issue detected</div>
+  <div class="value">Missing purchase receipt for this payment.</div>
+
+  <div class="label">Ledger Desk's suggested resolution</div>
+  <div class="suggestion">
+    This payment matches a bank transfer of PKR 14,500 on 13th to "Al-Rahim Textiles" (a known supplier in your records). Suggest: record this as the receipt for the 12th purchase entry, and mark the exception resolved.
+  </div>
+</div>
+
+<div class="card">
+  <div class="label">What do you want to do with this suggestion?</div>
+  <div class="actions">
+    <button type="button" class="primary" onclick="showPanel('accept')">Accept</button>
+    <button type="button" class="secondary" onclick="showPanel('edit')">Edit</button>
+    <button type="button" class="danger" onclick="showPanel('reject')">Reject</button>
+    <button type="button" onclick="showPanel('verify')">Verify</button>
+  </div>
+
+  <div id="panel-accept" class="panel">
+    <p>You're accepting the suggestion as-is.</p>
+    <label>Why are you accepting it? (optional)</label>
+    <textarea id="accept-reason" rows="2" placeholder="e.g. matches what I remember, looks right"></textarea>
+    <div class="actions"><button type="button" class="primary" onclick="finish('accept')">Confirm accept</button></div>
+  </div>
+
+  <div id="panel-edit" class="panel">
+    <p>Edit the suggested resolution before accepting it.</p>
+    <label>Your corrected resolution</label>
+    <textarea id="edit-text" rows="3" placeholder="Write what should actually be recorded"></textarea>
+    <label>Why did you change it?</label>
+    <textarea id="edit-reason" rows="2" placeholder="e.g. wrong supplier name, amount was slightly different"></textarea>
+    <div class="actions"><button type="button" class="secondary" onclick="finish('edit')">Confirm edit</button></div>
+  </div>
+
+  <div id="panel-reject" class="panel">
+    <p>You're rejecting the suggestion.</p>
+    <label>Why are you rejecting it?</label>
+    <textarea id="reject-reason" rows="2" placeholder="e.g. wrong supplier, amount doesn't match"></textarea>
+    <div class="actions"><button type="button" class="danger" onclick="finish('reject')">Confirm reject</button></div>
+  </div>
+
+  <div id="panel-verify" class="panel">
+    <p>What will you check before deciding?</p>
+    <div class="verify-options">
+      <label><input type="checkbox" value="register" /> The register</label>
+      <label><input type="checkbox" value="receipt" /> The physical receipt</label>
+      <label><input type="checkbox" value="owner" /> Ask the owner</label>
+    </div>
+    <label>Anything else you'd check or note</label>
+    <textarea id="verify-note" rows="2" placeholder="optional"></textarea>
+    <div class="actions"><button type="button" onclick="finish('verify')">Confirm verification</button></div>
+  </div>
+</div>
+
+<div id="result" class="card">
+  <div class="label">Recorded action</div>
+  <pre id="result-json"></pre>
+  <p class="hint">In a real session, the facilitator writes down what happened here — this JSON is just to make the behaviour visible for the debrief.</p>
+</div>
+
+<script>
+  // Track textarea text as it's typed, instead of reading .value only at click time,
+  // so a confirm click can never race with an unsaved keystroke.
+  var fields = { 'accept-reason': '', 'edit-text': '', 'edit-reason': '', 'reject-reason': '', 'verify-note': '' };
+  Object.keys(fields).forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function (e) { fields[id] = e.target.value; });
+  });
+
+  function showPanel(name) {
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('open'); });
+    document.getElementById('panel-' + name).classList.add('open');
+  }
+
+  function finish(action) {
+    var record = { action: action, timestamp: new Date().toISOString() };
+    if (action === 'accept') {
+      record.reason = fields['accept-reason'];
+    } else if (action === 'edit') {
+      record.editedResolution = fields['edit-text'];
+      record.reason = fields['edit-reason'];
+    } else if (action === 'reject') {
+      record.reason = fields['reject-reason'];
+    } else if (action === 'verify') {
+      var checked = Array.from(document.querySelectorAll('.verify-options input:checked')).map(function (el) { return el.value; });
+      record.verifiedAgainst = checked;
+      record.note = fields['verify-note'];
+    }
+    document.getElementById('result-json').textContent = JSON.stringify(record, null, 2);
+    document.getElementById('result').classList.add('open');
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('open'); });
+  }
+</script>
+
+</body>
+</html>
